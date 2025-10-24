@@ -1,0 +1,93 @@
+/* css/global.css */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+/* --- Global Variables and Reset --- */
+:root {
+    --primary-color: #004d99; /* Deep Blue (BlockLend+) */
+    --secondary-color: #f6851b; /* MetaMask Orange/Accent */
+    --bg-light: #f4f7f6;
+    --text-dark: #333333;
+    --error-red: #e74c3c;
+    --success-green: #00b33c;
+    --sidebar-width: 250px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    min-height: 100vh;
+}
+
+/* --- Typography and Titles --- */
+h1 {
+    color: var(--primary-color);
+    font-size: 28px;
+    font-weight: 700;
+}
+h2 {
+    color: var(--primary-color);
+    font-size: 20px;
+    font-weight: 600;
+}
+
+/* --- Form/Input Styling (Consistent) --- */
+input[type="text"], 
+input[type="email"], 
+input[type="password"],
+input[type="number"],
+select {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    border: 1px solid #d1d5db; 
+    border-radius: 8px; 
+    font-size: 16px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    -webkit-appearance: none; -moz-appearance: none; appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%3E%3Cpath%20d%3D%22M9.293%2012.95l.707.707L15.657%208l-1.414-1.414L10%2010.828%205.757%206.586%204.343%208z%22%20fill%3D%22%236b7280%22%2F%3E%3C%2Fsvg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px top 50%;
+    background-size: 0.6em auto;
+}
+input:focus, select:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 77, 153, 0.2); 
+}
+label { display: block; font-weight: 600; margin-top: 10px; margin-bottom: 5px; color: #444; font-size: 14px; }
+
+/* --- Buttons & Utilities --- */
+.btn {
+    display: flex; justify-content: center; align-items: center; width: 100%; padding: 14px 15px; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; transition: background-color 0.3s, transform 0.1s;
+}
+.btn:active { transform: scale(0.99); }
+.mt-3 { margin-top: 15px; } .mt-4 { margin-top: 20px; } .mt-5 { margin-top: 25px; }
+
+.primary-btn { background-color: var(--primary-color); color: white; }
+.primary-btn:hover { background-color: #003366; }
+
+.wallet-btn { background-color: var(--secondary-color); color: white; }
+.wallet-btn:hover { background-color: #e0720a; }
+
+.error-message { color: white; padding: 10px; border-radius: 4px; text-align: center; margin-bottom: 15px; opacity: 0; transition: opacity 0.3s ease; font-weight: 500; }
+
+.box {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Modal Styles (Global as they appear on Dashboard too) */
+.modal { display: none; position: fixed; z-index: 10; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.6); padding-top: 50px; }
+.modal-content { background-color: #fefefe; margin: 5% auto; padding: 30px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.3); width: 90%; max-width: 500px; position: relative; animation-name: animatetop; animation-duration: 0.4s }
+.close-btn { color: #aaa; float: right; font-size: 28px; font-weight: bold; transition: color 0.3s; cursor: pointer; }
+.modal-heading { color: var(--primary-color); font-size: 24px; border-bottom: 2px solid #eee; padding-bottom: 10px; margin-bottom: 20px; }
+@keyframes animatetop { from {top: -300px; opacity: 0} to {top: 5%; opacity: 1} }

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlockLend+ | Dashboard</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+</head>
+<body>
+    <div class="dashboard-layout">
+        
+        <aside class="sidebar">
+            <h2 class="sidebar-logo">BlockLend+</h2>
+            
+            <nav id="main-nav">
+                </nav>
+            
+            <div class="sidebar-footer">
+                <button onclick="signOutUser()" class="btn sidebar-signout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Sign Out
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content-area">
+            
+            <header class="main-header">
+                <h1 id="current-portal-title">Welcome to BlockLend+</h1>
+                
+                <div class="header-actions">
+                    <div id="role-switch-container" style="display: none;">
+                        <button onclick="showRoleSelector()" class="btn filter-btn sidebar-switch-btn">
+                            <i class="fas fa-exchange-alt"></i> Switch Portal
+                        </button>
+                    </div>
+                </div>
+            </header>
+            
+            <div class="dashboard-views">
+                
+                <div id="role-selector" class="view-panel" style="display: none;">
+                    <h2 class="section-title">Choose Your Current Role</h2>
+                    <p class="role-instruction">Select the portal you wish to access for this session.</p>
+                    
+                    <div class="role-buttons-grid">
+                        <div class="role-card" onclick="setRole('Borrower')">
+                            <i class="fas fa-handshake role-icon"></i>
+                            <h3>Borrower Portal</h3>
+                            <p>Request loans, manage collateral, and track your credit score.</p>
+                            <button class="btn role-btn-primary">Select Borrower</button>
+                        </div>
+                        
+                        <div class="role-card" onclick="setRole('Lender')">
+                            <i class="fas fa-piggy-bank role-icon"></i>
+                            <h3>Lender Portal</h3>
+                            <p>Fund loan requests, track repayments, and view earnings.</p>
+                            <button class="btn role-btn-secondary">Select Lender</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="borrower-dashboard" class="view-panel" style="display: none;">
+                    <h2 class="dashboard-heading">Overview: Borrower Metrics</h2>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card primary animated-fadein">
+                            <div class="stat-label">On-Chain Credit Score</div>
+                            <div id="credit-score" class="stat-value">0%</div>
+                            <i class="fas fa-star stat-icon"></i>
+                        </div>
+                        
+                        <div class="stat-card secondary animated-fadein">
+                            <div class="stat-label">Locked Collateral Value</div>
+                            <div class="stat-value">$ 0.00</div>
+                            <i class="fas fa-lock stat-icon"></i>
+                        </div>
+                        
+                        <div class="stat-card action-card animated-fadein" onclick="openLoanRequest()">
+                            <i class="fas fa-plus-circle stat-icon-action"></i>
+                            <div class="stat-label-action">Initiate Loan Request</div>
+                            <p>Start borrowing against your assets now.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="data-section animated-slideup">
+                        <h3>Current Loan History</h3>
+                        <div class="data-table">
+                            <div class="data-row header-row">
+                                <span>Loan ID</span>
+                                <span>Amount</span>
+                                <span>Collateral</span>
+                                <span>Status</span>
+                            </div>
+                            <div class="data-row">
+                                <span>BLND-001</span>
+                                <span>$500 USDC</span>
+                                <span>1 ETH</span>
+                                <span class="status-active">Active</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="lender-dashboard" class="view-panel" style="display: none;">
+                    <h2 class="dashboard-heading">Investment Portal</h2>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card primary animated-fadein">
+                            <div class="stat-label">Total Earnings (Interest)</div>
+                            <div class="stat-value">$ 0.00</div>
+                            <i class="fas fa-dollar-sign stat-icon"></i>
+                        </div>
+                        <div class="stat-card secondary animated-fadein">
+                            <div class="stat-label">Available Liquidity</div>
+                            <div class="stat-value">$ 10,000</div>
+                            <i class="fas fa-water stat-icon"></i>
+                        </div>
+                        <div class="stat-card action-card animated-fadein" onclick="viewLoanRequests()">
+                            <i class="fas fa-search-dollar stat-icon-action"></i>
+                            <div class="stat-label-action">View Requests</div>
+                            <p>Find new, high-score borrowers to fund.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="data-section animated-slideup">
+                        <h3>Available Loan Requests</h3>
+                        <div class="data-table">
+                            <div class="data-row header-row">
+                                <span>Borrower Score</span>
+                                <span>Amount</span>
+                                <span>Collateral Type</span>
+                                <span>Action</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="status-active">95%</span>
+                                <span>$1,000</span>
+                                <span>NFT Vehicle Title</span>
+                                <button onclick="alert('Funding Loan!')" class="btn fund-btn">Fund Loan</button>
+                            </div>
+                            <div class="data-row">
+                                <span class="status-warning">78%</span>
+                                <span>$200</span>
+                                <span>ETH</span>
+                                <button onclick="alert('Funding Loan!')" class="btn fund-btn">Fund Loan</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div> </main>
+    </div> <div id="loan-request-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeLoanModal()">&times;</span>
+            <h2 class="modal-heading">Create New Loan Request 💰</h2>
+            <p class="modal-subtitle">Specify the terms and collateral for your loan.</p>
+
+            <form id="loan-form">
+                <label for="loan-amount">Loan Amount (USDC/Stablecoin):</label>
+                <input type="number" id="loan-amount" placeholder="e.g., 5000" required>
+                
+                <label for="loan-duration">Duration (Months):</label>
+                <input type="number" id="loan-duration" placeholder="e.g., 6" required>
+                
+                <label for="collateral-type">Collateral Type:</label>
+                <select id="collateral-type" required>
+                    <option value="" disabled selected>Select Collateral</option>
+                    <option value="Crypto_ETH">Crypto (ETH, BTC, Stablecoin)</option>
+                    <option value="Real_NFT">Real Asset (Tokenized Property/NFT)</option>
+                </select>
+                
+                <label for="collateral-details">Collateral Details (e.g., NFT ID, ETH Amount):</label>
+                <input type="text" id="collateral-details" placeholder="Specific asset identifier or quantity">
+
+                <button type="submit" class="btn primary-btn mt-3">
+                    Submit Request to Smart Contract
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/firebase-config.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

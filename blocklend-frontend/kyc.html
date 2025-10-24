@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KYC Details</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <script src="https://cdn.ethers.io/lib/ethers-5.6.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="auth-card kyc-card">
+            <h1>Complete Your BlockLend+ Identity</h1>
+            <p class="subtitle">Secure your account and build your credit reputation.</p>
+            <div id="kyc-message" class="error-message"></div>
+
+            <div class="progress-steps">
+                <div class="step active" id="step-1">1. Details</div>
+                <div class="step" id="step-2">2. Wallet</div>
+                <div class="step" id="step-3">3. Done!</div>
+            </div>
+
+            <form id="details-form" class="kyc-form">
+                <h2>Personal Information 👤</h2>
+                <input type="text" id="full-name" placeholder="Full Name" required>
+                <input type="text" id="phone-number" placeholder="Phone Number" required>
+                <select id="country" required>
+                    <option value="" disabled selected>Select Country of Residence</option>
+                    <option value="IND">India</option>
+                    <option value="USA">USA</option>
+                </select>
+                <button type="submit" class="btn primary-btn mt-3">
+                    Save Details & Continue <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </form>
+
+            <div id="wallet-step" class="kyc-form" style="display: none;">
+                <h2>Wallet Connection 🦊</h2>
+                <p class="wallet-intro">
+                    Connect your MetaMask wallet to link your on-chain identity and loan history.
+                </p>
+
+                <div id="wallet-display-box">
+                    <div id="wallet-status" class="status-message">Wallet Disconnected</div>
+                    <div id="wallet-address" class="address-display"></div>
+                </div>
+
+                <button id="connect-wallet-btn" class="btn wallet-btn mt-4">
+                    <i class="fab fa-ethereum"></i> Connect MetaMask
+                </button>
+
+                <button id="proceed-btn" class="btn primary-btn mt-3" disabled>
+                    Go to Dashboard
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/firebase-config.js"></script>
+    <script src="js/kyc-wallet.js"></script>
+</body>
+</html>
