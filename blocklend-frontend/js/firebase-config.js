@@ -2,13 +2,13 @@
 
 // **1. PASTE YOUR FIREBASE CONFIG HERE**
 const firebaseConfig = {
-    apiKey: "AIzaSyAsRIwJUNseQTGSuBurBvfk8BtKRdivlBo",
-    authDomain: "blockchain-9ae73.firebaseapp.com",
-    projectId: "blockchain-9ae73",
-    storageBucket: "blockchain-9ae73.firebasestorage.app",
-    messagingSenderId: "931306988003",
-    appId: "1:931306988003:web:40d94de2f38991399240d6",
-    measurementId: "G-THKVTF8YL7"
+    apiKey: "",
+    authDomain: "",
+    projectId: "",
+    storageBucket: "",
+    messagingSenderId: "",
+    appId: "",
+    measurementId: ""
   };
 
 // 2. Initialize Firebase
